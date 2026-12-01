@@ -254,7 +254,8 @@ const sketch = (p) => {
     }
 
     function spawnAsteroids() {
-        let type = p.random(asteroidTypes);
+
+        let type = p.random(Object.values(asteroidTypes));
 
         let asteroid = {
             x: p.random(20, p.width - 20),
