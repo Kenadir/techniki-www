@@ -27,7 +27,7 @@ main > article,
 .wiadomosci,
 .galeria,
 .komentarze,
-.zapisy {
+.zapisy, #p5-container{
     background-color: #1f2623;
     border: 2px solid rgb(62, 104, 90);
     border-radius: 16px;
@@ -240,17 +240,83 @@ nav h1 a, nav ul li a{
     border-bottom: none;
 }
 
-.zapisy{
+.zapisy_i_p5{
     display: grid;
-    grid-template-areas: "mail nick tresc";
+    grid-template-columns: 1fr 450px 1fr;
+    grid-template-areas:". zapisy p5";
+    gap: 20px;
+    align-items: center;
+    margin-top: 40px;
+}
+
+.zapisy-wrapper {
+    grid-area: zapisy;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    align-content: center;
+}
+
+.zapisy-wrapper h1 {
+    text-align: center;
+    margin: 0 0 10px 0;
+}
+
+#p5-container {
+    grid-area: p5;
+    display: block;
+    justify-self: center;
+    background-color: #1f2623;
+    padding: 10px;
+    padding-left: 1px;
+    padding-bottom: 1px;
+    box-shadow: rgba(0, 0, 0, 0.4);
+}
+
+.game-button {
+    background-color: #161b19;
+    color: rgb(62, 104, 90);
+    border: 2px solid rgb(62, 104, 90);
+    border-radius: 1em;
+
+    font-weight: bold;
+    cursor: pointer;
+
+    box-shadow: 0 4px 0 #000000;
+
+    transition: 0.15s ease;
+}
+
+.game-button:hover {
+    background-color: #1f2623;
+}
+
+.game-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #263d33;
+}
+
+.direction-button {
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+    padding: 0;
+}
+
+.action-button {
+    padding: 10px 20px;
+    font-size: 14px;
+    letter-spacing: 1px;
 }
 
 .zapisy{
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "mail""nick""tresc""wyslij";
     box-sizing: border-box;
     max-width: 450px;
     width: 100%;
+    min-width: 0;
     justify-self: center;
     align-self: center;
     gap: 16px;
@@ -300,7 +366,7 @@ footer, #Komentarze, #Napisz{
 }
 
 .tresc input {
-    padding-bottom: 100px;     
+    padding-bottom: 150px;     
 }
 
 .wyslij:hover {

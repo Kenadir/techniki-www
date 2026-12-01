@@ -1,0 +1,17 @@
+[
+    {
+        "size": 12,
+        "speed": 2.5,
+        "color": "#3e685a"
+    },
+    {
+        "size": 16,
+        "speed": 3.5,
+        "color": "#527d6b"
+    },
+    {
+        "size": 20,
+        "speed": 4,
+        "color": "#253a33"
+    }
+]
