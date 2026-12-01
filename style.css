@@ -242,7 +242,7 @@ nav h1 a, nav ul li a{
 
 .zapisy_i_p5{
     display: grid;
-    grid-template-columns: 1fr 450px 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
     grid-template-areas:". zapisy p5";
     gap: 20px;
     align-items: center;
@@ -264,6 +264,8 @@ nav h1 a, nav ul li a{
 
 #p5-container {
     grid-area: p5;
+    width: 450px;
+    box-sizing: border-box;
     display: block;
     justify-self: center;
     background-color: #1f2623;
