@@ -264,7 +264,8 @@ nav h1 a, nav ul li a{
 
 #p5-container {
     grid-area: p5;
-    width: 450px;
+    max-width: 450px;
+    min-width: 0;
     box-sizing: border-box;
     display: block;
     justify-self: center;
@@ -273,6 +274,18 @@ nav h1 a, nav ul li a{
     padding-left: 1px;
     padding-bottom: 1px;
     box-shadow: rgba(0, 0, 0, 0.4);
+}
+
+#game-container {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+#Starships {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
 }
 
 .game-button {
@@ -410,6 +423,18 @@ footer h2 {
     }
 }
 
+@media(max-width: 1450px){
+    .zapisy_i_p5{
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:"zapisy p5";
+    }
+    #p5-container{
+        width: 100%;
+        max-width: 450px;
+        min-width: 0;
+    }
+}
+
  @media(max-width: 722px){
 
      .strona {
@@ -498,6 +523,66 @@ footer h2 {
         width: 100%;
     }
 
+    #score-container {
+        width: 50%;
+        box-sizing: border-box;
+        padding: 0;
+        margin: 0;
+        font-size: 2vw;
+        justify-content: center;
+    }
+
+    #score-span {
+        font-size: 100%;
+        text-align: center;
+    }
+      #Starships {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+     #button-container {
+    width: 100%;
+        box-sizing: border-box;
+    }
+
+    #arrow-buttons {
+        width: 100%;
+    }
+
+    #leftRightButton {
+        width: 100%;
+        justify-content: space-around;
+        gap: 0 !important;
+    }
+
+    .game-button {
+        box-sizing: border-box;
+    }
+
+    .direction-button {
+        width: 20%;
+        height: auto;
+        aspect-ratio: 1;
+        font-size: 80%;
+    }
+
+    #actionButtons {
+    width: 100%;
+    box-sizing: border-box;
+    }
+
+    .action-button {
+        width: 40%;
+        min-width: 0;
+        padding: 2%;
+        font-size: 80%;
+        box-sizing: border-box;
+    }
+
+    #game-boy-text {
+        font-size: 80% !important;
+    }
     footer {
         width: 100%;
         justify-self: stretch;
@@ -514,13 +599,13 @@ footer h2 {
     }
 
     nav ul{
-    display: grid;
-    align-items: center;
-    grid-auto-flow: column;
-    list-style: none;
-    gap: 10px;
-    padding: 0;
-    margin: 0;
+        display: grid;
+        align-items: center;
+        grid-auto-flow: column;
+        list-style: none;
+        gap: 10px;
+        padding: 0;
+        margin: 0;
     }
 }
 

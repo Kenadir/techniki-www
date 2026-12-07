@@ -1,5 +1,7 @@
 const sketch = (p) => {
 
+    let gameContainer;
+
     let winWidth = 400;
     let winHeight = 300;
     let krok = 40;
@@ -21,25 +23,22 @@ const sketch = (p) => {
     let asteroidSpawnRate = 60;
 
     p.setup = () => {
-        let cnv = p.createCanvas(winWidth, winHeight);
-
-        let containerWidth = p.select("#p5-container").elt.clientWidth;
-        let newWidth = Math.min(400, containerWidth);
-
-        p.resizeCanvas(newWidth, newWidth * 0.75);
-
-        cnv.parent("#p5-container");
-        cnv.style("border-radius", "1em");
-        cnv.style("border", "2px solid rgb(62, 104, 90)")
-        cnv.style("display", "block");
-
         let gameBoyEmulator = p.createDiv();
         gameBoyEmulator.id("Starships");
         gameBoyEmulator.parent("#p5-container")
 
-        let gameContainer = p.createDiv();
+        gameContainer = p.createDiv();
         gameContainer.id("game-container");
         gameContainer.parent("#p5-container")
+
+        let cnv = p.createCanvas(winWidth, winHeight);
+        
+        cnv.style("border-radius", "1em");
+        cnv.style("border", "2px solid rgb(62, 104, 90)")
+        cnv.style("display", "block");
+
+        gameContainer.child(cnv);
+        gameContainer.style("position", "relative");
 
         let scoreContainer = p.createDiv("Score: ");
         scoreContainer.id("score-container");
@@ -76,9 +75,12 @@ const sketch = (p) => {
         scoreContainer.child(scoreSpan);
         
         gameContainer.child(scoreContainer);
-        gameContainer.child(cnv);
-        gameContainer.style("position", "relative");
 
+        let containerWidth = p.select("#game-container").elt.clientWidth;
+        let newWidth = Math.min(400, containerWidth);
+        p.resizeCanvas(newWidth, newWidth * 0.75);
+
+        
         buttonContainer.child(arrowButtons);
         buttonContainer.child(actionButtons);
 
@@ -150,16 +152,14 @@ const sketch = (p) => {
         scoreContainer.style("display", "grid");
         scoreContainer.style("grid-template-columns", "auto auto");
         scoreContainer.style("align-items", "center");
-        scoreContainer.style("justify-content", "center");
+        scoreContainer.style("justify-self", "center");
         scoreContainer.style("column-gap", "8px");
         scoreContainer.style("position", "absolute");
         scoreContainer.style("top", "-1px"); 
-        scoreContainer.style("margin-left", "80px");
-        scoreContainer.style("z-index", "100")
         scoreContainer.style("background-color", "#161b19");
         scoreContainer.style("padding-top", "10px");
-        scoreContainer.style("padding-left", "100px");
-        scoreContainer.style("padding-right", "100px");
+        scoreContainer.style("padding-left", "20%");
+        scoreContainer.style("padding-right", "20%");
         scoreContainer.style("padding-bottom", "10px");
         scoreContainer.style("border-radius", "0.3em 0.3em 1em 1em");
         scoreContainer.style("border", "2px solid rgb(62, 104, 90)")
@@ -371,7 +371,7 @@ const sketch = (p) => {
     function displayPausedMessage() {
         p.textSize(25);
         p.textAlign(p.CENTER);
-        p.fill(255);
+        p.fill("rgb(62, 104, 90)");
         p.noStroke();
 
         p.text("PAUSED", p.width / 2, p.height / 2);
@@ -389,7 +389,7 @@ const sketch = (p) => {
     p.windowResized = () => {
         let container = p.select("#p5-container");
 
-        let newWidth = Math.min(400, container.elt.clientWidth);
+        let newWidth = Math.min(400, gameContainer.elt.clientWidth);
 
         p.resizeCanvas(newWidth, newWidth * 0.75);
 
